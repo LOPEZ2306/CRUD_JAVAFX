@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Archivo: MainView.fxml
+     Vista principal con tabla de productos y botones de acción.
+     Asegúrate de guardar este archivo como UTF-8 (sin BOM) y
+     colocarlo en /resources/view o en la ruta que use tu Main.java. -->
+
+<!-- Importaciones necesarias para usar clases/layouts/controles de JavaFX -->
+<?import javafx.geometry.Insets?>               <!-- Para manejar márgenes y padding -->
+<?import javafx.scene.control.*?>               <!-- Importa Button, Label, TableView, TableColumn, etc. -->
+<?import javafx.scene.layout.*?>                <!-- Importa HBox, VBox, BorderPane, Region -->
+<?import javafx.scene.text.Font?>               <!-- Para controlar tamaño/familia de fuente -->
+
+<!-- Contenedor principal BorderPane; se declara el namespace fx y el controlador -->
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+
+    <!-- === SECCIÓN SUPERIOR (TOP): Barra con título === -->
+    <top>
+        <!-- HBox para ordenar elementos horizontalmente con separación entre ellos -->
+        <HBox spacing="10">
+            <!-- Padding interno del HBox para separar del borde de la ventana -->
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- Label que muestra el título de la aplicación -->
+            <Label text="Inventario - Panadería El Dorado">
+                <!-- Se establece el tamaño de la fuente -->
+                <font><Font size="18"/></font>
+            </Label>
+        </HBox>
+    </top>
+
+    <!-- === SECCIÓN CENTRAL (CENTER): Contiene la tabla y los botones === -->
+    <center>
+        <!-- VBox organiza verticalmente la tabla y la fila de botones -->
+        <VBox spacing="6">
+            <!-- Padding interno del VBox -->
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- TableView para listar los productos del inventario -->
+            <TableView fx:id="tableProducts" prefHeight="440">
+                <!-- Definición de las columnas que tendrá la tabla -->
+                <columns>
+                    <!-- Columna ID con ancho preferido -->
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <!-- Columna Nombre del Producto -->
+                    <TableColumn fx:id="colName" text="Producto" prefWidth="300"/>
+                    <!-- Columna Cantidad -->
+                    <TableColumn fx:id="colQuantity" text="Cantidad" prefWidth="100"/>
+                    <!-- Columna Precio unitario -->
+                    <TableColumn fx:id="colPrice" text="Precio" prefWidth="120"/>
+                    <!-- Columna Fecha de vencimiento -->
+                    <TableColumn fx:id="colExpiry" text="Fecha de vencimiento" prefWidth="150"/>
+                    <!-- Columna Total (cantidad * precio) -->
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <!-- HBox con los botones de acción y el total general -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <!-- Padding interno de la fila de botones -->
+                <padding><Insets top="6" right="6" bottom="6" left="6"/></padding>
+
+                <!-- Botón para abrir formulario y añadir un producto -->
+                <Button text="Añadir" fx:id="btnAdd" onAction="#onAdd"/>
+
+                <!-- Botón para editar el producto seleccionado -->
+                <Button text="Editar producto" fx:id="btnEdit" onAction="#onEdit"/>
+
+                <!-- Botón para eliminar el producto seleccionado -->
+                <Button text="Eliminar producto" fx:id="btnDelete" onAction="#onDelete"/>
+
+                <!-- Region expansible empuja los elementos siguientes hacia la derecha -->
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Etiqueta descriptiva para el total -->
+                <Label text="Total general: "/>
+
+                <!-- Etiqueta donde el controlador actualizará el valor total -->
+                <Label fx:id="lblTotalGeneral" text="0"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

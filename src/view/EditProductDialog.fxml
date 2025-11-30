@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importaciones necesarias -->
+<?import javafx.geometry.Insets?>          <!-- Para padding/márgenes -->
+<?import javafx.scene.control.*?>          <!-- TextField, Label, Button, DatePicker, etc. -->
+<?import javafx.scene.layout.*?>           <!-- VBox, HBox, GridPane -->
+
+<!-- Contenedor principal vertical (VBox) y controlador asignado -->
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.EditProductController"
+      spacing="8">
+
+    <!-- Padding general del formulario para separación respecto al borde -->
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <!-- GridPane para colocar labels y campos en filas/columnas -->
+    <GridPane hgap="8" vgap="8">
+
+        <!-- Fila 0: Label y TextField para el nombre del producto -->
+        <Label text="Producto:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtName" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="300"/>
+
+        <!-- Fila 1: Label y TextField para la cantidad -->
+        <Label text="Cantidad:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtQuantity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <!-- Fila 2: Label y TextField para el precio unitario -->
+        <Label text="Precio:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrice" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <!-- Fila 3: Label y DatePicker para la fecha de vencimiento -->
+        <Label text="Fecha vencimiento:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dateExpiry" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- HBox con botones: Cancelar y Guardar -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <!-- Botón que invoca onCancel en el controlador para cerrar/descartar -->
+        <Button text="Cancelar" onAction="#onCancel"/>
+
+        <!-- Botón que invoca onSave en el controlador para validar y guardar -->
+        <Button text="Guardar" onAction="#onSave"/>
+    </HBox>
+</VBox>
